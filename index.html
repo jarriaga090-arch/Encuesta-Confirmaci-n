@@ -517,8 +517,7 @@
   </main>
 
   <script>
-    // Reemplaza esta URL con la URL de tu aplicación web implementada en Google Apps Script
-    const SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT_EXEC';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwgN2UUCUms6_BsPsVdp4XHVOg7zq1wFRtTCOwvXlkz4rReoMyXJ7ka1Y3Qf50DsyQ/exec';
 
     const form = document.getElementById('hotelForm');
     const submitBtn = document.getElementById('submitBtn');
@@ -587,12 +586,6 @@
 
       if (!validateForm()) return;
 
-      if (!SCRIPT_URL || SCRIPT_URL.includes('PEGA_AQUI')) {
-        errorAlert.textContent = 'Falta configurar la URL del servicio de registro (SCRIPT_URL).';
-        errorAlert.classList.add('error');
-        return;
-      }
-
       const payload = {
         hotel: document.getElementById('hotel').value.trim(),
         nombre: document.getElementById('nombre').value.trim(),
@@ -630,7 +623,7 @@
         form.style.display = 'none';
         successView.classList.add('active');
       } catch (err) {
-        errorAlert.textContent = 'Ocurrió un problema al enviar tus datos. Intenta nuevamente en unos momentos.';
+        errorAlert.textContent = 'Ocurrió un problema al enviar tus datos. Verifica tu conexión o intenta nuevamente.';
         errorAlert.classList.add('error');
       } finally {
         submitBtn.disabled = false;
