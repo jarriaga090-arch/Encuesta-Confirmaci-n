@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conectando eventos – Hotelería x OCV | OCV Monterrey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ocv-orange: #FB8C00;
+      --ocv-orange-dark: #E65100;
+      --ocv-orange-soft: #FFF3E0;
+      --ocv-green: #7CB342;
+      --ocv-green-soft: #F1F8E9;
+      --ocv-blue: #0288D1;
+      --ocv-blue-soft: #E1F5FE;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border-color: #E2E8F0;
+      --danger: #DC2626;
+      --shadow-card: 0 20px 45px -15px rgba(15, 23, 42, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(251, 140, 0, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(2, 136, 209, 0.07) 0%, transparent 40%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    /* Franja superior institucional OCV Monterrey */
+    .brand-ribbon {
+      height: 7px;
+      display: grid;
+      grid-template-columns: 3fr 1fr 1fr;
+    }
+    .ribbon-orange { background-color: var(--ocv-orange); }
+    .ribbon-green  { background-color: var(--ocv-green); }
+    .ribbon-blue   { background-color: var(--ocv-blue); }
+
+    .card-header {
+      padding: 32px 32px 24px;
+      border-bottom: 1px solid var(--border-color);
+      background: linear-gradient(180deg, #FFFBF5 0%, #FFFFFF 100%);
+    }
+
+    .brand-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .ocv-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--ocv-orange-soft);
+      color: var(--ocv-orange-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 140, 0, 0.25);
+    }
+
+    .ocv-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--ocv-orange);
+    }
+
+    .sector-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ocv-blue);
+      background-color: var(--ocv-blue-soft);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .card-header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .card-header p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .card-body {
+      padding: 28px 32px 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 7px;
+    }
+
+    label .req {
+      color: var(--ocv-orange-dark);
+      margin-left: 2px;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: color 0.2s ease;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"] {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      outline: none;
+    }
+
+    input::placeholder {
+      color: #94A3B8;
+    }
+
+    input:focus {
+      border-color: var(--ocv-orange);
+      box-shadow: 0 0 0 4px rgba(251, 140, 0, 0.14);
+    }
+
+    .input-wrapper:focus-within .input-icon {
+      color: var(--ocv-orange);
+    }
+
+    input.is-invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.10);
+    }
+
+    .field-error {
+      display: none;
+      font-size: 0.8rem;
+      color: var(--danger);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--ocv-orange) 0%, var(--ocv-orange-dark) 100%);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px -6px rgba(230, 81, 0, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -6px rgba(230, 81, 0, 0.55);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .btn-submit.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .alert-box {
+      display: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .alert-box.error {
+      display: block;
+      background-color: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+    }
+
+    /* Vista de éxito */
+    .success-view {
+      display: none;
+      text-align: center;
+      padding: 12px 0 4px;
+    }
+
+    .success-view.active {
+      display: block;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background-color: var(--ocv-green-soft);
+      color: var(--ocv-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(124, 179, 66, 0.3);
+    }
+
+    .success-view h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .success-view p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 20px;
+    }
+
+    .folio-badge {
+      display: inline-block;
+      background-color: var(--ocv-orange-soft);
+      color: var(--ocv-orange-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 7px 16px;
+      border-radius: 10px;
+      border: 1px dashed var(--ocv-orange);
+      margin-bottom: 20px;
+    }
+
+    .summary-box {
+      text-align: left;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid #EDF2F7;
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row span:first-child {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-row span:last-child {
+      color: var(--text-main);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--ocv-blue);
+      border: 1.5px solid var(--ocv-blue);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--ocv-blue-soft);
+    }
+
+    .card-footer {
+      padding: 16px 32px;
+      background-color: #F8FAFC;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-footer a {
+      color: var(--ocv-orange-dark);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .card-header, .card-body { padding: 24px 20px; }
+      .card-footer { padding: 14px 20px; }
+      .two-cols { grid-template-columns: 1fr; gap: 0; }
+      .card-header h1 { font-size: 1.32rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="brand-ribbon">
+        <div class="ribbon-orange"></div>
+        <div class="ribbon-green"></div>
+        <div class="ribbon-blue"></div>
+      </div>
+
+      <header class="card-header">
+        <div class="brand-badge-row">
+          <span class="ocv-pill"><span class="ocv-dot"></span> OCV Monterrey</span>
+          <span class="sector-tag">Sector Hotelero</span>
+        </div>
+        <h1>Conectando eventos – Hotelería x OCV</h1>
+        <p>Por favor confirma los datos de contacto de tu propiedad para dar seguimiento a las oportunidades y vinculación de eventos.</p>
+      </header>
+
+      <div class="card-body">
+        <div id="errorAlert" class="alert-box" role="alert"></div>
+
+        <form id="hotelForm" novalidate>
+          <div class="form-group">
+            <label for="hotel">Hotel <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>
+              </svg>
+              <input type="text" id="hotel" name="hotel" placeholder="Nombre completo del hotel" required />
+            </div>
+            <div class="field-error" id="err-hotel">Ingresa el nombre del hotel.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="nombre">Nombre <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+              </svg>
+              <input type="text" id="nombre" name="nombre" placeholder="Nombre y apellido del representante" required />
+            </div>
+            <div class="field-error" id="err-nombre">Ingresa tu nombre completo.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="puesto">Puesto <span class="req">*</span></label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+              <input type="text" id="puesto" name="puesto" placeholder="Ej. Gerente de Ventas / Ejecutivo de Grupos" required />
+            </div>
+            <div class="field-error" id="err-puesto">Ingresa tu puesto o cargo.</div>
+          </div>
+
+          <div class="two-cols">
+            <div class="form-group">
+              <label for="telefono">Teléfono <span class="req">*</span></label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <input type="tel" id="telefono" name="telefono" placeholder="81 1234 5678" required />
+              </div>
+              <div class="field-error" id="err-telefono">Ingresa un teléfono válido (mínimo 10 dígitos).</div>
+            </div>
+
+            <div class="form-group">
+              <label for="correo">Correo <span class="req">*</span></label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <input type="email" id="correo" name="correo" placeholder="nombre@hotel.com" required />
+              </div>
+              <div class="field-error" id="err-correo">Ingresa un correo electrónico válido.</div>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="btnText">Confirmar datos</span>
+          </button>
+        </form>
+
+        <div id="successView" class="success-view">
+          <div class="success-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h2>¡Datos confirmados correctamente!</h2>
+          <p>Tu información ha sido registrada y notificada al equipo de <strong>OCV Monterrey</strong>.</p>
+          <div class="folio-badge" id="folioDisplay">Folio: HTL-0001</div>
+
+          <div class="summary-box" id="summaryBox"></div>
+
+          <button type="button" class="btn-secondary" id="resetBtn">Registrar otro contacto</button>
+        </div>
+      </div>
+
+      <footer class="card-footer">
+        <span>Oficina de Convenciones y Visitantes de Monterrey</span>
+        <a href="https://ocvmty.com.mx" target="_blank" rel="noopener">ocvmty.com.mx</a>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Reemplaza esta URL con la URL de tu aplicación web implementada en Google Apps Script
+    const SCRIPT_URL = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT_EXEC';
+
+    const form = document.getElementById('hotelForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const errorAlert = document.getElementById('errorAlert');
+    const successView = document.getElementById('successView');
+    const folioDisplay = document.getElementById('folioDisplay');
+    const summaryBox = document.getElementById('summaryBox');
+    const resetBtn = document.getElementById('resetBtn');
+
+    const fields = ['hotel', 'nombre', 'puesto', 'telefono', 'correo'];
+
+    function setFieldError(field, hasError) {
+      const input = document.getElementById(field);
+      const err = document.getElementById(`err-${field}`);
+      input.classList.toggle('is-invalid', hasError);
+      err.classList.toggle('visible', hasError);
+    }
+
+    function validateForm() {
+      let valid = true;
+
+      const hotel = document.getElementById('hotel').value.trim();
+      const nombre = document.getElementById('nombre').value.trim();
+      const puesto = document.getElementById('puesto').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const correo = document.getElementById('correo').value.trim();
+
+      const digitsOnly = telefono.replace(/\D/g, '');
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      setFieldError('hotel', !hotel);
+      if (!hotel) valid = false;
+
+      setFieldError('nombre', !nombre);
+      if (!nombre) valid = false;
+
+      setFieldError('puesto', !puesto);
+      if (!puesto) valid = false;
+
+      setFieldError('telefono', digitsOnly.length < 10);
+      if (digitsOnly.length < 10) valid = false;
+
+      setFieldError('correo', !emailRegex.test(correo));
+      if (!emailRegex.test(correo)) valid = false;
+
+      return valid;
+    }
+
+    fields.forEach(field => {
+      document.getElementById(field).addEventListener('input', () => {
+        setFieldError(field, false);
+        errorAlert.classList.remove('error');
+      });
+    });
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorAlert.classList.remove('error');
+
+      if (!validateForm()) return;
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes('PEGA_AQUI')) {
+        errorAlert.textContent = 'Falta configurar la URL del servicio de registro (SCRIPT_URL).';
+        errorAlert.classList.add('error');
+        return;
+      }
+
+      const payload = {
+        hotel: document.getElementById('hotel').value.trim(),
+        nombre: document.getElementById('nombre').value.trim(),
+        puesto: document.getElementById('puesto').value.trim(),
+        telefono: document.getElementById('telefono').value.trim(),
+        correo: document.getElementById('correo').value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('loading');
+      btnText.textContent = 'Confirmando registro...';
+
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (!result.ok) {
+          throw new Error(result.error || 'No se pudo completar el registro.');
+        }
+
+        folioDisplay.textContent = `Folio: ${result.folio}`;
+        summaryBox.innerHTML = `
+          <div class="summary-row"><span>Hotel</span><span>${escapeHTML(payload.hotel)}</span></div>
+          <div class="summary-row"><span>Nombre</span><span>${escapeHTML(payload.nombre)}</span></div>
+          <div class="summary-row"><span>Puesto</span><span>${escapeHTML(payload.puesto)}</span></div>
+          <div class="summary-row"><span>Teléfono</span><span>${escapeHTML(payload.telefono)}</span></div>
+          <div class="summary-row"><span>Correo</span><span>${escapeHTML(payload.correo)}</span></div>
+        `;
+
+        form.style.display = 'none';
+        successView.classList.add('active');
+      } catch (err) {
+        errorAlert.textContent = 'Ocurrió un problema al enviar tus datos. Intenta nuevamente en unos momentos.';
+        errorAlert.classList.add('error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('loading');
+        btnText.textContent = 'Confirmar datos';
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      fields.forEach(f => setFieldError(f, false));
+      successView.classList.remove('active');
+      form.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
