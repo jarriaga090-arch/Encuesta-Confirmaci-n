@@ -60,7 +60,6 @@
       overflow: hidden;
     }
 
-    /* Franja superior institucional OCV Monterrey */
     .brand-ribbon {
       height: 7px;
       display: grid;
@@ -281,7 +280,6 @@
       border: 1px solid #FECACA;
     }
 
-    /* Vista de éxito */
     .success-view {
       display: none;
       text-align: center;
@@ -623,7 +621,7 @@
         form.style.display = 'none';
         successView.classList.add('active');
       } catch (err) {
-        errorAlert.textContent = 'Ocurrió un problema al enviar tus datos. Verifica tu conexión o intenta nuevamente.';
+        errorAlert.textContent = 'Error al enviar tus datos: ' + err.message;
         errorAlert.classList.add('error');
       } finally {
         submitBtn.disabled = false;
